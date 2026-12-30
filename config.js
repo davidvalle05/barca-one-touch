@@ -6,23 +6,26 @@
 export const NOMBRE = '';
 
 // Minutos antes del inicio en que aparece el botón VER PARTIDO.
-export const MINUTOS_ANTES = 30;
+export const MINUTOS_ANTES = 999999;
 
-const MOVISTAR = { nombre: 'Movistar Plus+', url: 'https://www.movistarplus.es/' };
-const DAZN = { nombre: 'DAZN', url: 'https://www.dazn.com/es-ES/home' };
-const RTVE = { nombre: 'RTVE Play', url: 'https://www.rtve.es/play/' };
+// Cambia esta URL si fctv33 cambia de dominio o si quieres apuntar directo a la sección de LaLiga.
+const FCTV33 = { nombre: 'FCTV33', url: 'https://fctv33.com/' };
 
 // Dónde se ve cada competición.
 //  · Con UNA plataforma, el botón la abre directamente.
 //  · Con VARIAS, el botón deja elegir.
-// Deja solo las que tu hermana tenga contratadas.
 export const PLATAFORMAS = {
-  'esp.1': [MOVISTAR, DAZN], // LaLiga
-  'uefa.champions': [MOVISTAR], // Champions League
-  otras: [MOVISTAR, DAZN, RTVE], // Copa, Supercopa, amistosos…
+  'esp.1': [FCTV33], // LaLiga
+  'uefa.champions': [FCTV33], // Champions League
+  otras: [FCTV33], // Copa, Supercopa, amistosos…
 };
 
 // Enlace exacto para un partido concreto (opcional). Tiene prioridad.
+// La clave es la fecha del partido: 'AAAA-MM-DD'.
+export const ENLACES_POR_PARTIDO = {
+  // '2027-01-02': { nombre: 'FCTV33', url: 'https://fctv33.com/...' },
+};
+
 // La clave es la fecha del partido: 'AAAA-MM-DD'.
 export const ENLACES_POR_PARTIDO = {
   // '2027-01-02': { nombre: 'DAZN', url: 'https://www.dazn.com/...' },
