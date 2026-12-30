@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barça One Touch</title>
+<meta name="description" content="Un toque. Todo el Barça.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07183d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Barça">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="iconos/icono-180.png">
+<link rel="icon" href="iconos/icono-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+  <section id="inicio">
+    <header>
+      <img src="https://a.espncdn.com/i/teamlogos/soccer/500/83.png" alt="Escudo del FC Barcelona" width="76" height="76">
+      <div>
+        <p id="saludo" hidden></p>
+        <h1>Barça One Touch</h1>
+        <p class="lema">Un toque. Todo el Barça.</p>
+      </div>
+    </header>
+    <div id="portada"></div>
+  </section>
+
+  <div class="barra">
+    <span id="actualizado" role="status"></span>
+    <button id="actualizar" type="button">Actualizar</button>
+  </div>
+
+  <aside id="instalar" hidden>
+    <b>Ponla en tu pantalla de inicio</b>
+    En Safari, pulsa Compartir y después «Añadir a pantalla de inicio».
+  </aside>
+
+  <section id="resultados">
+    <h2>Últimos resultados</h2>
+    <ul class="filas" id="lista-resultados"></ul>
+    <p class="vacio" id="sin-resultados" hidden>Todavía no hay resultados.</p>
+    <button id="mas" type="button" hidden>Ver toda la temporada</button>
+  </section>
+
+  <section id="calendario">
+    <h2>Calendario</h2>
+    <div id="meses"></div>
+    <p class="vacio" id="sin-calendario" hidden>No hay más partidos programados.</p>
+    <footer>Hecho con cariño para una culé. Web personal, no oficial. Datos de partidos: ESPN.</footer>
+  </section>
+</main>
+
+<nav aria-label="Secciones">
+  <a href="#inicio" aria-current="true">Partido</a>
+  <a href="#resultados">Resultados</a>
+  <a href="#calendario">Calendario</a>
+</nav>
+
+<dialog id="elegir" aria-labelledby="titulo-elegir">
+  <h2 id="titulo-elegir">¿Dónde lo ves?</h2>
+  <div id="opciones"></div>
+  <button id="cerrar" type="button">Cancelar</button>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

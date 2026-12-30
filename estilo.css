@@ -1,0 +1,95 @@
+:root{
+  color-scheme:dark;
+  --azul:#004d98;--grana:#a50044;--grana-osc:#6d0030;--noche:#07183d;--oro:#ffcb1f;--blanco:#fff;--suave:#c9d5ee;
+  --lado:max(18px,env(safe-area-inset-left,0px));
+  --titular:'Sofia Sans Extra Condensed','Arial Narrow',Impact,sans-serif;
+}
+*{box-sizing:border-box;min-width:0;margin:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;background:var(--noche);-webkit-text-size-adjust:100%}
+body{background:var(--noche);color:var(--blanco);font:16px/1.45 'Sofia Sans',system-ui,sans-serif;overflow-x:clip;
+  padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+section,.barra,#instalar{padding-inline:max(var(--lado),calc((100vw - 760px)/2))}
+h1,h2{font-family:var(--titular);font-weight:800;line-height:1;text-wrap:balance}
+button,a{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+
+/* Portada: la camiseta */
+#inicio{min-height:min(680px,82svh);display:flex;flex-direction:column;
+  padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:30px;
+  background:
+    linear-gradient(180deg,transparent 62%,rgb(7 24 61/.55)),
+    linear-gradient(90deg,var(--azul) 0 20%,var(--grana) 20% 40%,var(--azul) 40% 60%,var(--grana) 60% 80%,var(--azul) 80%)}
+header{display:flex;align-items:center;gap:14px}
+header img{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 3px 0 rgb(7 24 61/.45))}
+h1{font-size:clamp(38px,11vw,56px)}
+.lema,#saludo{font-weight:600}
+#portada{margin-block:auto;padding-top:26px;text-align:center}
+.comp{font-weight:800;font-size:18px}
+.duelo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:10px;margin-top:20px}
+.lado{display:grid;justify-items:center;gap:10px}
+.nombre{font-weight:800;font-size:18px;line-height:1.15;overflow-wrap:break-word;max-width:100%}
+.escudo{flex:none;width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;
+  color:var(--noche);font-size:13px;font-weight:800}
+.escudo img{width:74%;height:74%;object-fit:contain}
+.escudo.grande{width:clamp(92px,27vw,132px);height:clamp(92px,27vw,132px);font-size:26px;box-shadow:0 6px 0 rgb(7 24 61/.45)}
+.marcador{font-family:var(--titular);font-size:clamp(76px,23vw,124px);line-height:1.1;display:flex;font-variant-numeric:tabular-nums}
+.marcador i{font-style:normal;opacity:.75;margin-inline:.06em}
+.marcador.hora{font-size:clamp(50px,14vw,80px);line-height:clamp(92px,27vw,132px)}
+.marcador.pend{font-size:22px;line-height:1.1;max-width:4.6em;min-height:clamp(92px,27vw,132px);align-items:center}
+.estado{display:inline-flex;align-items:center;gap:9px;margin-top:20px;font-weight:800;font-size:21px}
+.estado.vivo{background:#fff;color:#b00020;border-radius:99px;padding:4px 16px}
+.punto{width:12px;height:12px;border-radius:50%;background:#e0002b;animation:late 1.4s infinite}
+@keyframes late{50%{opacity:.25}}
+.cuando{font-weight:600;margin-top:4px}
+.accion{margin-top:24px}
+.ver{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:420px;min-height:66px;margin-inline:auto;
+  border:0;border-radius:16px;background:var(--oro);color:var(--noche);text-decoration:none;cursor:pointer;
+  font-family:var(--titular);font-size:36px;line-height:1;box-shadow:0 5px 0 rgb(7 24 61/.5)}
+.ver:active{transform:translateY(3px);box-shadow:0 2px 0 rgb(7 24 61/.5)}
+.nota{margin-top:12px;font-size:15px}
+.aviso{margin-top:22px}
+
+.barra{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:6px;font-size:15px;color:var(--suave)}
+.barra button{min-height:44px;border:0;background:none;color:var(--oro);font-weight:800;cursor:pointer}
+.barra button:disabled{opacity:.5}
+#instalar{background:var(--azul);padding-block:16px}
+#instalar b{display:block}
+
+/* Listas */
+#resultados{background:var(--grana-osc);padding-block:34px}
+#calendario{padding-block:34px 28px}
+h2{font-size:40px;margin-bottom:12px}
+h3{font-size:18px;color:var(--oro);margin-top:24px}
+.filas{list-style:none;padding:0}
+.filas li{display:flex;align-items:center;gap:12px;padding-block:12px;border-bottom:1px solid rgb(255 255 255/.16)}
+.quien{flex:1}
+.quien b{display:block;font-size:18px;line-height:1.2}
+.quien small{font-size:14px;color:#e4e9f6}
+.tanteo{font-family:var(--titular);font-size:34px;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.signo{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:15px}
+.signo.G{background:var(--oro);color:var(--noche)}
+.signo.E{background:#fff;color:var(--noche)}
+.signo.P{border:2px solid #fff}
+.fecha{flex:none;width:38px;text-align:center;line-height:1.1}
+.fecha b{display:block;font-family:var(--titular);font-size:32px;line-height:1}
+.fecha small{font-size:14px;color:var(--suave)}
+.horario{font-weight:800;font-size:18px;white-space:nowrap}
+.horario.pend{font-size:14px;font-weight:600;color:var(--suave);white-space:normal;text-align:right;max-width:5.5em}
+#mas{width:100%;min-height:50px;margin-top:18px;border:2px solid #fff;border-radius:14px;background:none;font-weight:800;cursor:pointer}
+.vacio{color:var(--suave)}
+footer{margin-top:36px;font-size:14px;color:var(--suave)}
+
+nav{position:fixed;inset:auto 0 0;display:flex;justify-content:center;background:var(--noche);border-top:1px solid rgb(255 255 255/.2);
+  padding-bottom:env(safe-area-inset-bottom,0px);z-index:2}
+nav a{flex:1;max-width:240px;min-height:60px;display:grid;place-items:center;text-decoration:none;font-weight:600;color:var(--suave);
+  border-top:4px solid transparent}
+nav a[aria-current]{color:#fff;font-weight:800;border-color:var(--oro)}
+
+dialog{margin:auto auto 0;width:100%;max-width:520px;border:0;border-radius:24px 24px 0 0;background:#fff;color:var(--noche);
+  padding:26px 20px calc(18px + env(safe-area-inset-bottom,0px))}
+dialog::backdrop{background:rgb(3 10 28/.7)}
+#opciones{display:grid;gap:10px}
+#opciones a{display:grid;place-items:center;min-height:58px;border-radius:14px;background:var(--azul);color:#fff;font-weight:800;font-size:19px;text-decoration:none}
+#cerrar{width:100%;min-height:50px;margin-top:8px;border:0;background:none;font-weight:600;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
